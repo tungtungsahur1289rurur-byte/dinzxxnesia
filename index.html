@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>DINZXX NOKOS - All Negara Murah</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            background: #f4f7fc;
+            padding: 24px 20px;
+            color: #1e2a3a;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0b2b3b 0%, #1a4a5f 100%);
+            border-radius: 28px;
+            padding: 20px 30px;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .logo h1 {
+            font-size: 1.9rem;
+            letter-spacing: -0.5px;
+            font-weight: 800;
+        }
+        .logo p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        .balance-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px);
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-align: center;
+        }
+        .balance-card span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .balance-card h2 {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+        /* Grid utama */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 28px;
+        }
+        /* Daftar negara */
+        .countries-section {
+            background: white;
+            border-radius: 28px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-left: 5px solid #2c7da0;
+            padding-left: 16px;
+        }
+        .country-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 18px;
+        }
+        .country-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 16px;
+            transition: 0.2s;
+            border: 1px solid #e2edf2;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .country-card:hover {
+            transform: translateY(-4px);
+            border-color: #bcd9e6;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+        }
+        .country-flag {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+        .country-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #1e6f5c;
+            margin: 10px 0;
+        }
+        .original-price {
+            font-size: 0.75rem;
+            color: #8ba0aa;
+            text-decoration: line-through;
+            margin-left: 5px;
+        }
+        .btn-buy {
+            background: #0f3b4c;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .btn-buy:hover {
+            background: #1f5e74;
+        }
+        /* Sidebar kanan */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        .promo-box, .deposit-box, .admin-area {
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        .promo-box h3, .deposit-box h3, .admin-area h3 {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .promo-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .promo-input-group input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #cbdde4;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+        .promo-input-group button {
+            background: #2c7da0;
+            border: none;
+            padding: 0 20px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .active-promo-info {
+            background: #e6f4ea;
+            padding: 10px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+        .code-list {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            background: #f0f4f8;
+            padding: 10px;
+            border-radius: 16px;
+        }
+        .code-badge {
+            background: #1e2a3a;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 30px;
+            display: inline-block;
+            margin: 4px 6px 4px 0;
+            font-family: monospace;
+            font-size: 0.75rem;
+        }
+        .deposit-method {
+            display: flex;
+            gap: 12px;
+            margin: 15px 0;
+        }
+        .method-btn {
+            flex: 1;
+            background: #ecf3f7;
+            border: none;
+            padding: 12px 5px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .method-btn.active {
+            background: #2c7da0;
+            color: white;
+        }
+        .deposit-detail {
+            background: #f9fbfd;
+            padding: 16px;
+            border-radius: 20px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        .qris-img {
+            max-width: 180px;
+            margin: 0 auto;
+            border-radius: 20px;
+        }
+        .nomor-tujuan {
+            font-weight: 800;
+            font-size: 1.2rem;
+            background: #eef2f5;
+            padding: 8px;
+            border-radius: 40px;
+            margin: 10px 0;
+        }
+        .btn-confirm {
+            background: #1e6f5c;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: bold;
+            border: none;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .admin-login-btn {
+            background: #f0f2f5;
+            border: 1px dashed #5f7f95;
+            width: 100%;
+            padding: 10px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        /* modal admin */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 32px;
+            padding: 24px;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .promo-item {
+            display: flex;
+            justify-content: space-between;
+            background: #f5f9fc;
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 40px;
+        }
+        .btn-del {
+            background: #d9534f;
+            color: white;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+        .add-promo-form {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .add-promo-form input {
+            flex: 1;
+            padding: 8px;
+            border-radius: 30px;
+            border: 1px solid #ccc;
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 20px;
+            background: #1e2a3a;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: 0.3s;
+            pointer-events: none;
+        }
+        @media (max-width: 850px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+            }
+        }
+        button {
+            cursor: pointer;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #6c8a9c;
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">
+            <h1>⚡ DINZXX NOKOS</h1>
+            <p>All negara • Termurah • Instant</p>
+        </div>
+        <div class="balance-card">
+            <span><i class="fas fa-wallet"></i> Saldo utama</span>
+            <h2 id="balanceDisplay">Rp 0</h2>
+        </div>
+    </div>
+
+    <div class="two-columns">
+        <!-- Kiri: daftar negara -->
+        <div class="countries-section">
+            <div class="section-title"><i class="fas fa-globe-asia"></i> Pilih Nomor (NOKOS) All Negara</div>
+            <div class="country-grid" id="countryGrid"></div>
+        </div>
+
+        <!-- Kanan: Promo, Deposit, Admin -->
+        <div class="sidebar">
+            <!-- Box promo -->
+            <div class="promo-box">
+                <h3><i class="fas fa-tag"></i> Kode Promo Owner</h3>
+                <div class="promo-input-group">
+                    <input type="text" id="promoCodeInput" placeholder="Masukkan kode promo (contoh: DINZXX10)">
+                    <button id="applyPromoBtn">Terapkan</button>
+                </div>
+                <div id="activePromoInfo" class="active-promo-info" style="display: none;"></div>
+                <div class="code-list">
+                    <i class="fas fa-gift"></i> Promo tersedia :
+                    <div id="availablePromoCodes"></div>
+                </div>
+            </div>
+
+            <!-- Box Deposit QRIS, DANA, GOPAY -->
+            <div class="deposit-box">
+                <h3><i class="fas fa-coins"></i> Top Up Saldo</h3>
+                <input type="number" id="depositAmount" placeholder="Nominal (Rp)" style="width:100%; padding:12px; border-radius:40px; border:1px solid #cbdde4; margin-bottom:12px;">
+                <div class="deposit-method">
+                    <button class="method-btn" data-method="qris">QRIS</button>
+                    <button class="method-btn" data-method="dana">DANA</button>
+                    <button class="method-btn" data-method="gopay">GOPAY</button>
+                </div>
+                <div id="paymentDetail" class="deposit-detail">
+                    <i class="fas fa-credit-card"></i> Pilih metode pembayaran
+                </div>
+                <button id="confirmDepositBtn" class="btn-confirm"><i class="fas fa-check-circle"></i> Konfirmasi Transfer</button>
+                <small style="display:block; margin-top:8px; text-align:center;">*Demo: konfirmasi langsung menambah saldo</small>
+            </div>
+
+            <!-- Panel Owner (setting promo) -->
+            <div class="admin-area">
+                <h3><i class="fas fa-lock"></i> Owner Control</h3>
+                <button id="openAdminModal" class="admin-login-btn"><i class="fas fa-crown"></i> Kelola Promo (Owner)</button>
+                <p style="font-size:11px; margin-top:8px; color:#6c8a9c;">Atur kode promo & diskon %</p>
+            </div>
+        </div>
+    </div>
+    <footer>DINZXX NOKOS • Support QRIS | DANA | GOPAY • Semua transaksi simulasi demo</footer>
+</div>
+
+<!-- Modal Admin Panel -->
+<div id="adminModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <h3><i class="fas fa-sliders-h"></i> Setting Kode Promo (Owner)</h3>
+        <div id="adminPromoList"></div>
+        <div class="add-promo-form">
+            <input type="text" id="newPromoCode" placeholder="Kode promo (contoh: HEMAT20)">
+            <input type="number" id="newPromoDisc" placeholder="Diskon % (1-100)" style="width:100px;">
+            <button id="addPromoBtnAdmin" style="background:#2c7da0; color:white; border:none; border-radius:40px; padding:0 16px;">Tambah</button>
+        </div>
+        <p style="font-size:12px; margin-top:12px;">*Diskon persen berlaku untuk semua negara</p>
+        <button id="logoutAdminBtn" style="margin-top:16px; background:#ccc; border:none; border-radius:40px; padding:6px;">Tutup Panel</button>
+    </div>
+</div>
+
+<div id="toastMsg" class="toast-msg"></div>
+
+<script>
+    // ---------- DATA NEGARA ----------
+    const countriesData = [
+        { name: "Indonesia", code: "+62", flag: "🇮🇩", price: 2500 },
+        { name: "USA", code: "+1", flag: "🇺🇸", price: 5500 },
+        { name: "United Kingdom", code: "+44", flag: "🇬🇧", price: 6000 },
+        { name: "China", code: "+86", flag: "🇨🇳", price: 4000 },
+        { name: "India", code: "+91", flag: "🇮🇳", price: 3000 },
+        { name: "Malaysia", code: "+60", flag: "🇲🇾", price: 3500 },
+        { name: "Singapore", code: "+65", flag: "🇸🇬", price: 5000 },
+        { name: "Thailand", code: "+66", flag: "🇹🇭", price: 3200 },
+        { name: "Vietnam", code: "+84", flag: "🇻🇳", price: 2800 },
+        { name: "Australia", code: "+61", flag: "🇦🇺", price: 6500 }
+    ];
+
+    // ---------- GLOBAL VARIABLES ----------
+    let currentPromoCode = "";      // kode yang sedang diterapkan user
+    let currentDiscountPercent = 0; // diskon aktif (0-100)
+    let userBalance = 0;            // dalam Rupiah
+    
+    // Key localStorage
+    const BALANCE_KEY = "dinzxx_balance";
+    const PROMOS_KEY = "dinzxx_promos";
+
+    // Default promo awal
+    const defaultPromos = [
+        { code: "DINZXX10", discount: 10 },
+        { code: "WELCOME5", discount: 5 }
+    ];
+
+    // Helper load/save promo
+    function loadPromos() {
+        let promos = localStorage.getItem(PROMOS_KEY);
+        if (!promos) {
+            localStorage.setItem(PROMOS_KEY, JSON.stringify(defaultPromos));
+            return [...defaultPromos];
+        }
+        return JSON.parse(promos);
+    }
+
+    function savePromos(promos) {
+        localStorage.setItem(PROMOS_KEY, JSON.stringify(promos));
+        updateAvailablePromoCodesDisplay();    // update tampilan promo tersedia di user
+        // Jika owner merubah, reset promo aktif user agar tidak diskon invalid
+        if (currentPromoCode) {
+            const stillValid = promos.some(p => p.code === currentPromoCode);
+            if (!stillValid) {
+                currentPromoCode = "";
+                currentDiscountPercent = 0;
+                document.getElementById("activePromoInfo").style.display = "none";
+                showToast("⚠️ Promo aktif di-reset karena owner mengubah daftar promo");
+                renderCountryList();  // render ulang harga normal
+            } else {
+                // update discount mungkin berubah persennya
+                const promoObj = promos.find(p => p.code === currentPromoCode);
+                if (promoObj) currentDiscountPercent = promoObj.discount;
+                renderCountryList();
+                updateActivePromoDisplay();
+            }
+        } else {
+            renderCountryList();
+        }
+    }
+
+    // Tampilkan daftar promo di sidebar user
+    function updateAvailablePromoCodesDisplay() {
+        const promos = loadPromos();
+        const container = document.getElementById("availablePromoCodes");
+        if (!container) return;
+        if (promos.length === 0) {
+            container.innerHTML = "<span style='opacity:0.6'>Belum ada promo</span>";
+            return;
+        }
+        let html = "";
+        promos.forEach(p => {
+            html += `<span class="code-badge">${p.code} (${p.discount}% off)</span>`;
+        });
+        container.innerHTML = html;
+    }
+
+    // update tampilan promo aktif user
+    function updateActivePromoDisplay() {
+        const infoDiv = document.getElementById("activePromoInfo");
+        if (currentPromoCode && currentDiscountPercent > 0) {
+            infoDiv.style.display = "block";
+            infoDiv.innerHTML = `<i class="fas fa-check-circle"></i> Promo <strong>${currentPromoCode}</strong> aktif! Diskon ${currentDiscountPercent}% untuk semua negara.`;
+        } else {
+            infoDiv.style.display = "none";
+        }
+    }
+
+    // Render daftar negara dengan harga diskon (jika promo aktif)
+    function renderCountryList() {
+        const grid = document.getElementById("countryGrid");
+        if (!grid) return;
+        const promos = loadPromos();
+        let discount = 0;
+        if (currentPromoCode) {
+            const found = promos.find(p => p.code === currentPromoCode);
+            if (found) discount = found.discount;
+            else {
+                // jika promo tidak valid, reset state
+                currentPromoCode = "";
+                currentDiscountPercent = 0;
+                updateActivePromoDisplay();
+                discount = 0;
+            }
+        } else {
+            discount = 0;
+        }
+        currentDiscountPercent = discount;
+        
+        grid.innerHTML = "";
+        countriesData.forEach(country => {
+            const originalPrice = country.price;
+            const finalPrice = Math.floor(originalPrice * (1 - discount/100));
+            const priceDisplay = `Rp ${finalPrice.toLocaleString()}`;
+            const originalHtml = (discount > 0) ? `<span class="original-price">Rp ${originalPrice.toLocaleString()}</span>` : "";
+            
+            const card = document.createElement("div");
+            card.className = "country-card";
+            card.innerHTML = `
+                <div class="country-flag">${country.flag}</div>
+                <div class="country-name">${country.name} (${country.code})</div>
+                <div class="price">${priceDisplay} ${originalHtml}</div>
+                <button class="btn-buy" data-code="${country.code}" data-name="${country.name}" data-price="${originalPrice}" data-final="${finalPrice}"><i class="fas fa-shopping-cart"></i> Beli Sekarang</button>
+            `;
+            grid.appendChild(card);
+        });
+        // attach event listeners to buy buttons
+        document.querySelectorAll(".btn-buy").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const finalPrice = parseInt(btn.getAttribute("data-final"));
+                const countryName = btn.getAttribute("data-name");
+                const countryCode = btn.getAttribute("data-code");
+                buyNumber(countryName, countryCode, finalPrice);
+            });
+        });
+    }
+
+    // Proses pembelian nomor
+    function buyNumber(countryName, countryCode, priceAfterDiscount) {
+        if (userBalance < priceAfterDiscount) {
+            showToast(`❌ Saldo tidak cukup! Rp ${priceAfterDiscount.toLocaleString()} diperlukan. Top up dulu.`);
+            return;
+        }
+        // Generate nomor random (simulasi)
+        const randomDigits = Math.floor(Math.random() * 90000000 + 10000000);
+        const virtualNumber = `${countryCode} ${randomDigits}`;
+        // Kurangi saldo
+        userBalance -= priceAfterDiscount;
+        updateBalanceStorageAndUI();
+        showToast(`✅ Berhasil membeli NO KOS ${countryName} : ${virtualNumber} (harga Rp ${priceAfterDiscount.toLocaleString()})`);
+        // Bonus: tampilkan alert modal sederhana
+        alert(`🎉 Nomor diterima!\nNegara: ${countryName}\nNomor: ${virtualNumber}\nSisa saldo: Rp ${userBalance.toLocaleString()}\nCatatan: SMS akan masuk dalam 1-5 menit (simulasi).`);
+        renderCountryList(); // refresh harga (jika perlu)
+    }
+
+    // Update saldo di UI & localStorage
+    function updateBalanceStorageAndUI() {
+        localStorage.setItem(BALANCE_KEY, userBalance.toString());
+        document.getElementById("balanceDisplay").innerHTML = `Rp ${userBalance.toLocaleString()}`;
+    }
+
+    // Load saldo dari storage
+    function loadBalance() {
+        const saved = localStorage.getItem(BALANCE_KEY);
+        if (saved && !isNaN(parseInt(saved))) {
+            userBalance = parseInt(saved);
+        } else {
+            userBalance = 0;
+        }
+        document.getElementById("balanceDisplay").innerHTML = `Rp ${userBalance.toLocaleString()}`;
+    }
+
+    // ---------- DEPOSIT (QRIS, DANA, GOPAY) ----------
+    let selectedMethod = "qris";  // default
+    
+    function updatePaymentDetail() {
+        const detailDiv = document.getElementById("paymentDetail");
+        if (selectedMethod === "qris") {
+            detailDiv.innerHTML = `
+                <div style="text-align:center;">
+                    <img src="https://l.top4top.io/p_37412gxux0.jpeg" alt="QRIS DINZXX" class="qris-img" style="max-width:160px; border-radius:16px;">
+                    <p style="margin-top:8px;">Scan QRIS di atas atau kirim ke:</p>
+                    <p class="nomor-tujuan">DINZXX STORE</p>
+                    <small>Minimal deposit Rp 10.000</small>
+                </div>
+            `;
+        } else if (selectedMethod === "dana") {
+            detailDiv.innerHTML = `
+                <div>
+                    <i class="fas fa-mobile-alt"></i> <strong>DANA</strong><br>
+                    <div class="nomor-tujuan">089515549623</div>
+                    <small>a.n DINZXX NOKOS. Transfer sesuai nominal & konfirmasi.</small>
+                </div>
+            `;
+        } else if (selectedMethod === "gopay") {
+            detailDiv.innerHTML = `
+                <div>
+                    <i class="fab fa-google-pay"></i> <strong>GOPAY</strong><br>
+                    <div class="nomor-tujuan">089515549623</div>
+                    <small>a.n DINZXX NOKOS. Pastikan nominal sesuai.</small>
+                </div>
+            `;
+        }
+    }
+    
+    // Konfirmasi transfer (simulasi tambah saldo)
+    function confirmDeposit() {
+        let amount = parseInt(document.getElementById("depositAmount").value);
+        if (isNaN(amount) || amount <= 0) {
+            showToast("Masukkan nominal deposit yang valid (minimal Rp 1.000)");
+            return;
+        }
+        if (amount < 10000) {
+            showToast("Minimal deposit Rp 10.000 untuk proses simulasi");
+            return;
+        }
+        // Simulasi penambahan saldo
+        userBalance += amount;
+        updateBalanceStorageAndUI();
+        showToast(`💰 Top up sukses! +Rp ${amount.toLocaleString()}. Saldo sekarang Rp ${userBalance.toLocaleString()}`);
+        document.getElementById("depositAmount").value = "";
+        // setelah top up, render ulang (tidak perlu render ulang list, tp biar)
+        renderCountryList();
+    }
+    
+    // Toast notifikasi
+    function showToast(message) {
+        const toast = document.getElementById("toastMsg");
+        toast.textContent = message;
+        toast.style.opacity = "1";
+        setTimeout(() => {
+            toast.style.opacity = "0";
+        }, 2800);
+    }
+    
+    // ---------- PROMO APPLY (USER) ----------
+    function applyUserPromo() {
+        const inputCode = document.getElementById("promoCodeInput").value.trim().toUpperCase();
+        if (inputCode === "") {
+            showToast("Masukkan kode promo");
+            return;
+        }
+        const promos = loadPromos();
+        const found = promos.find(p => p.code === inputCode);
+        if (found) {
+            currentPromoCode = found.code;
+            currentDiscountPercent = found.discount;
+            updateActivePromoDisplay();
+            renderCountryList();  // refresh harga dengan diskon
+            showToast(`✅ Promo ${found.code} diterapkan! Diskon ${found.discount}%`);
+        } else {
+            showToast(`❌ Kode promo "${inputCode}" tidak ditemukan.`);
+        }
+    }
+    
+    // ---------- ADMIN PANEL (Owner) ----------
+    let adminLoggedIn = false;
+    
+    function openAdminModalWithAuth() {
+        const pwd = prompt("🔐 Owner Access\nMasukkan password:", "");
+        if (pwd === "dinzxxadmin") {
+            adminLoggedIn = true;
+            renderAdminPromoList();
+            document.getElementById("adminModal").style.display = "flex";
+        } else if (pwd !== null) {
+            alert("Password salah! Akses ditolak.");
+        }
+    }
+    
+    function renderAdminPromoList() {
+        const container = document.getElementById("adminPromoList");
+        const promos = loadPromos();
+        if (!container) return;
+        if (promos.length === 0) {
+            container.innerHTML = "<p>Belum ada promo.</p>";
+            return;
+        }
+        let html = "";
+        promos.forEach((promo, idx) => {
+            html += `
+                <div class="promo-item">
+                    <span><strong>${promo.code}</strong> (${promo.discount}% off)</span>
+                    <button class="btn-del" data-code="${promo.code}">Hapus</button>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+        document.querySelectorAll(".btn-del").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const codeToDel = btn.getAttribute("data-code");
+                let promosNow = loadPromos();
+                promosNow = promosNow.filter(p => p.code !== codeToDel);
+                savePromos(promosNow);
+                renderAdminPromoList();
+                // Reset promo aktif user jika perlu
+                if (currentPromoCode === codeToDel) {
+                    currentPromoCode = "";
+                    currentDiscountPercent = 0;
+                    updateActivePromoDisplay();
+                    renderCountryList();
+                    showToast(`Promo ${codeToDel} dihapus owner. Promo user direset.`);
+                } else {
+                    renderCountryList();
+                }
+                updateAvailablePromoCodesDisplay();
+            });
+        });
+    }
+    
+    function addPromoByAdmin() {
+        const newCode = document.getElementById("newPromoCode").value.trim().toUpperCase();
+        const discPercent = parseInt(document.getElementById("newPromoDisc").value);
+        if (!newCode) {
+            alert("Kode promo tidak boleh kosong");
+            return;
+        }
+        if (isNaN(discPercent) || discPercent <= 0 || discPercent > 100) {
+            alert("Diskon harus angka 1-100");
+            return;
+        }
+        let promos = loadPromos();
+        if (promos.some(p => p.code === newCode)) {
+            alert("Kode promo sudah ada!");
+            return;
+        }
+        promos.push({ code: newCode, discount: discPercent });
+        savePromos(promos);
+        renderAdminPromoList();
+        document.getElementById("newPromoCode").value = "";
+        document.getElementById("newPromoDisc").value = "";
+        showToast(`✅ Promo ${newCode} berhasil ditambahkan!`);
+        updateAvailablePromoCodesDisplay();
+        // Jika user sudah pakai promo lain, biarkan saja
+    }
+    
+    // Tutup modal
+    function closeAdminModal() {
+        document.getElementById("adminModal").style.display = "none";
+        adminLoggedIn = false;
+    }
+    
+    // ---------- INIT EVENT LISTENERS & LOAD ----------
+    function init() {
+        loadBalance();
+        // Inisialisasi promos jika belum ada
+        if (!localStorage.getItem(PROMOS_KEY)) {
+            savePromos(defaultPromos);
+        }
+        updateAvailablePromoCodesDisplay();
+        renderCountryList();
+        
+        // Method deposit
+        document.querySelectorAll(".method-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                document.querySelectorAll(".method-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                selectedMethod = btn.getAttribute("data-method");
+                updatePaymentDetail();
+            });
+        });
+        // set default active qris
+        document.querySelector(".method-btn[data-method='qris']").classList.add("active");
+        updatePaymentDetail();
+        
+        // konfirmasi deposit
+        document.getElementById("confirmDepositBtn").addEventListener("click", confirmDeposit);
+        // apply promo user
+        document.getElementById("applyPromoBtn").addEventListener("click", applyUserPromo);
+        // open admin modal
+        document.getElementById("openAdminModal").addEventListener("click", openAdminModalWithAuth);
+        // modal close
+        document.getElementById("closeModal").addEventListener("click", closeAdminModal);
+        document.getElementById("logoutAdminBtn").addEventListener("click", closeAdminModal);
+        document.getElementById("addPromoBtnAdmin").addEventListener("click", addPromoByAdmin);
+        window.addEventListener("click", (e) => {
+            const modal = document.getElementById("adminModal");
+            if (e.target === modal) closeAdminModal();
+        });
+        
+        // set promo info awal
+        updateActivePromoDisplay();
+    }
+    
+    init();
+</script>
+</body>
+</html>
